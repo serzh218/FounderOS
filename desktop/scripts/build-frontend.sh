@@ -29,7 +29,7 @@ OUT="${FOS_WEB_DIST:-}"
 if [ -n "$OUT" ]; then
   case "$OUT" in /*) ;; *) OUT="$(cd "$SCRIPT_DIR/.." && pwd)/$OUT" ;; esac
   echo "Building the web app into $OUT..."
-  npx tsc --noEmit
+  npx tsc -p tsconfig.build.json
   npx vite build --outDir "$OUT" --emptyOutDir
 else
   OUT="$WEB_DIR/dist"

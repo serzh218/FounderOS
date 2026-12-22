@@ -1,0 +1,28 @@
+# Single-machine FounderOS on Docker Desktop (Linux containers).
+# Keep the hosted binary's restricted routes, with HTTP bound to loopback.
+services:
+  proxy:
+    profiles: [https]
+  api:
+    env_file: !override
+      - ../../.env.windows
+    environment:
+      ENVIRONMENT: development
+      FOS_BIND_ANY_OK: "1"
+      FOS_TRUSTED_PROXIES: ""
+      FOS_SIGN_IN: "1"
+      FOS_SIGNUP: invite
+      FOS_STORAGE: local
+      FOS_STORAGE_DIR: /var/lib/founderos
+      CONTAINER_MANAGER_ENABLED: "false"
+      ENABLE_LOCAL_MODELS: "false"
+    ports:
+      - "127.0.0.1:8801:8080"
+    volumes:
+      - local-media:/var/lib/founderos
+    networks: !override [app, data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/readyz"]
+
+volumes:
+  local-media: {}

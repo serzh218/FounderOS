@@ -137,6 +137,7 @@ services:
       # 02-roles.sh reads each login's name and password from its DSN.
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL (bos_app)}
       FOS_DATABASE_URL: ${FOS_DATABASE_URL:?set FOS_DATABASE_URL (fos_app)}
+      MIGRATE_DATABASE_URL: ${MIGRATE_DATABASE_URL:?set MIGRATE_DATABASE_URL (fos_migrator)}
       CINTEL_INTERNAL_DB_URL: ${CINTEL_INTERNAL_DB_URL:-}
     volumes:
       - pg-data:/var/lib/postgresql/data
@@ -144,7 +145,7 @@ services:
     networks: [data]
     security_opt: ["no-new-privileges:true"]
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "founderos"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "founderos"]
       interval: 10s
       timeout: 5s
       retries: 10

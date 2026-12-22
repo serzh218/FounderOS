@@ -6,7 +6,7 @@
   "description": "FounderOS 2.0 web app (React 19 + Vite), loaded by the Electron shell in desktop/.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc -p tsconfig.build.json && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && ../scripts/fos/no-raw-colour && ../scripts/fos/no-emoji && ../scripts/fos/no-raw-setup-href && ../scripts/fos/no-gbrain",

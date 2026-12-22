@@ -39,7 +39,8 @@ RUN go build -tags fos_hosted -ldflags="-s -w" -o /out/server ./cmd/server
 FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 RUN apk add --no-cache ca-certificates tzdata \
  && addgroup -g 10001 -S founderos \
- && adduser -u 10001 -S -G founderos -h /app -s /sbin/nologin founderos
+ && adduser -u 10001 -S -G founderos -h /app -s /sbin/nologin founderos \
+ && install -d -o founderos -g founderos -m 750 /var/lib/founderos
 WORKDIR /app
 COPY --from=server --chown=root:root /out/server /app/server
 COPY --from=web --chown=root:root /src/web/dist /app/web
